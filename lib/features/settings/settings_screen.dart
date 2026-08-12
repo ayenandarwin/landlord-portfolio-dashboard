@@ -58,6 +58,7 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
+        key: const Key('settingsListView'),
         padding: const EdgeInsets.all(16),
         children: [
           _ProfileCard(email: currentUser?.email ?? 'landlord@example.com'),
