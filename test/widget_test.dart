@@ -2,13 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:landlord_portfolio/app.dart';
-import 'package:landlord_portfolio/models/app_user.dart';
 import 'package:landlord_portfolio/providers/auth_providers.dart';
 
-class _LoggedInAuthController extends AuthController {
-  @override
-  AppUser? build() => const AppUser(email: 'test@example.com');
-}
+import 'helpers/logged_in_auth_controller.dart';
 
 void main() {
   testWidgets('Login screen requires valid credentials', (tester) async {
@@ -26,7 +22,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          authControllerProvider.overrideWith(_LoggedInAuthController.new),
+          authControllerProvider.overrideWith(LoggedInAuthController.new),
         ],
         child: const LandlordPortfolioApp(),
       ),
